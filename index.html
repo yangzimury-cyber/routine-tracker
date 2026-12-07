@@ -249,6 +249,7 @@
         .fix-card.done { background: #e8f5e9; border-color: #a5d6a7; }
         .fix-was { color: #d84315; font-size: 14px; text-decoration: line-through; margin-bottom: 4px; }
         .fix-now { color: #2e7d32; font-weight: 700; font-size: 16px; line-height: 1.5; margin-bottom: 8px; }
+        .fix-tip { background: #fffde7; border-left: 4px solid #fbc02d; color: #5d4037; font-size: 14px; line-height: 1.5; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; }
         .fix-action-bar { display: flex; justify-content: flex-end; border-top: 1px dashed #ffe0b2; padding-top: 8px; margin-top: 6px; }
         .fix-card.done .fix-action-bar { border-top-color: #a5d6a7; }
     </style>
@@ -374,6 +375,22 @@
 
         /* 문장별 따라읽기 횟수 기록이 적용된 수업 노트 데이터 */
         const lessons = [
+            {
+                date: '2026-12-02', label: '12월 2일 수요일', time: '14:30', teacher: 'Nicole',
+                book: 'Not Too Small (Page 8)', pron: '',
+                fixes: [
+                    { was: 'I will run home and tell my mom.', prefix: 'I would run home and tell my mom about it. ', target: 'I would ask my mom to help.', tip: '상상해서 말하는 상황이라 will 대신 would를 써요.' },
+                    { was: "The other friend stole my eraser and don't give it back and she said give it back to me.", prefix: "The other friend stole my eraser and didn't give it back, so ", target: 'my other friend told her to return it to me.' }
+                ],
+                patterns: [
+                    { prefix: "I'm interested in ", target: 'reading books.' },
+                    { prefix: 'He looks ', target: 'small.' },
+                    { prefix: 'I would feel angry ', target: 'at them.' },
+                    { prefix: 'I think Justin will ', target: 'help the person in the car.' },
+                    { prefix: 'I think he will ', target: 'call the police.' },
+                    { prefix: 'Justin can ', target: 'swim and rescue someone.' }
+                ]
+            },
             {
                 date: '2026-11-30', label: '11월 30일 월요일', time: '14:30', teacher: 'Nicole',
                 book: 'Did You Know That? Fun Facts about Africa (Page 8)', pron: '',
@@ -924,6 +941,7 @@
                             return `<div class="fix-card ${isDone ? 'done' : ''}">
                                 <div class="fix-was">❌ ${esc(f.was)}</div>
                                 <div class="fix-now">⭕ ${esc(f.prefix)}${esc(f.target)}</div>
+                                ${f.tip ? `<div class="fix-tip">💡 ${esc(f.tip)}</div>` : ''}
                                 <div class="fix-action-bar">
                                     <button class="read-check-btn ${isDone ? 'done' : ''}" onclick="incrementReadCount('${key}', this)">${readBtnLabel(count)}</button>
                                 </div>
