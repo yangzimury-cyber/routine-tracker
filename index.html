@@ -376,6 +376,19 @@
         /* 문장별 따라읽기 횟수 기록이 적용된 수업 노트 데이터 */
         const lessons = [
             {
+                date: '2026-12-07', label: '12월 7일 월요일', time: '14:30', teacher: 'Nicole',
+                book: 'Dogs Are Better Pets than Cats (Page 4)', pron: '',
+                fixes: [
+                    { was: 'I had pets few years and it was a fish. All seven of them died.', prefix: 'I had pets a few years ago, and they were fish. ', target: 'All seven of them died.' },
+                    { was: 'Yes, cats can play with us too. We can play with cats with toys.', prefix: 'Yes, cats can play with us too. We can play with them ', target: "using toys. Also, you don't have to walk cats because they don't need to be walked." }
+                ],
+                patterns: [
+                    { prefix: "I think it's because ", target: "cats are quiet, need less attention, are gentle, and don't have to be bathed." },
+                    { prefix: 'I disagree with you because ', target: "cats are better pets than dogs. They need less attention, and they're gentle." },
+                    { prefix: 'Owners can cuddle their cats, and ', target: 'the cats will feel very happy and relaxed.' }
+                ]
+            },
+            {
                 date: '2026-12-02', label: '12월 2일 수요일', time: '14:30', teacher: 'Nicole',
                 book: 'Not Too Small (Page 8)', pron: '',
                 fixes: [
