@@ -376,6 +376,22 @@
         /* 문장별 따라읽기 횟수 기록이 적용된 수업 노트 데이터 */
         const lessons = [
             {
+                date: '2026-12-23', label: '12월 23일 수요일', time: '14:30', teacher: 'Nicole',
+                book: 'Ice Cream Is Better Dessert than Cake (Page 4)', pron: '',
+                fixes: [
+                    { was: 'I like cake because you eat them on special days like birthdays.', prefix: 'I like cake because we eat it ', target: 'on special days like birthdays.' },
+                    { was: 'I think ice cream is better dessert than cake because they are great to eat during the hot summer days.', prefix: 'I think ice cream is a better dessert than cake because ', target: 'it is great to eat during hot summer days.' },
+                    { was: 'I agree with that, but Ice cream has more many flavors than cakes then you can eat the cones.', prefix: 'I agree with that, but ice cream has many more flavors than cake, ', target: 'and you can eat the cones, too.' }
+                ],
+                patterns: [
+                    { prefix: 'A sensation is ', target: 'a feeling that you experience through your body or senses, such as touch, taste, smell, hearing, or sight.' },
+                    { prefix: 'I opened ', target: 'the lid of the jar.' },
+                    { prefix: 'I like the taste of ice cream, but ', target: 'it might be too cold to eat during winter.' },
+                    { prefix: 'I think ice cream is still better than cake because ', target: 'you can add toppings like sprinkles and fruit.' },
+                    { prefix: 'You can eat ice cream ', target: 'on hot days, during winter, and anytime you want.' }
+                ]
+            },
+            {
                 date: '2026-12-21', label: '12월 21일 월요일', time: '14:30', teacher: 'Nicole',
                 book: 'The Clever Crows (Page 8)', pron: '',
                 fixes: [
